@@ -6,6 +6,8 @@ In this file, the agents must maintain the change history, record the decisions 
 
 December 9, 2026. Alfredo Llaquet-Alsina published the independent Pretty Text v2 manuscript specification under Creative Commons Attribution 4.0 International. The specification defines what belongs in a manuscript and how to interpret it. Any editor can support the format. Identify Pretty Writer™ by name when describing how its Writing View works.
 
+December 9, 2026. A monospaced block preserves its source characters. A complete block inside another block is visible text, including both of its boundaries. Only the outer pair controls display and copying. The specification shows the fruit list and two inner examples as one block. It gives each group of worked examples its own text block. Maintain the specimen in both repositories and verify it through Writing View, copying, and export.
+
 ## Maintaining the specification
 
 Use plain American English. Name the manuscript, address, character, or view each instruction concerns. Keep examples directly usable in a UTF-8 editor. Preserve the actual padding characters in table samples and the exact lengths of the divider and monospaced-block lines. Check examples against the format rules before publication. Keep the approved specification identical to the copy distributed for offline reading in AlfredoLlaquet/prettywriterapp at docs/Pretty-Text-Format.txt. Record decisions and the files affected here. Work on development. Promote publication changes to main at Alfredo’s direction.
