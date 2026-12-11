@@ -8,6 +8,8 @@ December 9, 2026. Alfredo Llaquet-Alsina published the independent Pretty Text v
 
 December 9, 2026. A monospaced block preserves its source characters. A complete block inside another block is visible text, including both of its boundaries. Only the outer pair controls display and copying. The specification shows the fruit list and two inner examples as one block. It gives each group of worked examples its own text block. Maintain the specimen in both repositories and verify it through Writing View, copying, and export.
 
+December 11, 2026. Project 2 of Pretty Writer™ 0.7.0 moved the fixed-width block commands to Insert and the manuscript views to Format. The directions in Pretty-Text-Format.txt now follow those menus. The format, worked examples, and license remain unchanged. Publish the same text on development and main and bundle it with the editor.
+
 ## Maintaining the specification
 
 Use plain American English. Name the manuscript, address, character, or view each instruction concerns. Keep examples directly usable in a UTF-8 editor. Preserve the actual padding characters in table samples and the exact lengths of the divider and monospaced-block lines. Check examples against the format rules before publication. Keep the approved specification identical to the copy distributed for offline reading in AlfredoLlaquet/prettywriterapp at docs/Pretty-Text-Format.txt. Record decisions and the files affected here. Work on development. Promote publication changes to main at Alfredo’s direction.
