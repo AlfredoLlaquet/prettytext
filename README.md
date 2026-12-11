@@ -2,7 +2,7 @@
 
 Created and directed by **Alfredo Llaquet-Alsina**. Implemented by **ChatGPT**.
 
-Pretty Text v2 is a file format for manuscripts. A UTF-8 text file holds the words and the characters that mark titles, emphasis, links, images, tables, and blocks of code. You can read the entire manuscript in an ordinary text editor. A program that understands the formatting marks can also display the text as formatted prose.
+Pretty Text v2 is a file format for manuscripts. A UTF-8 text file holds the words and the characters that mark titles, emphasis, links, images, tables, and fixed-width blocks. You can read the entire manuscript in an ordinary text editor. A program that understands the formatting marks can also display the text as formatted prose.
 
 [Read the complete Pretty Text v2 specification](Pretty-Text-Format.txt). To read it offline, open that file on GitHub, choose **Download raw file**, and open the downloaded `Pretty-Text-Format.txt` in your text editor.
 
@@ -27,4 +27,4 @@ Alfredo Llaquet-Alsina is a BSD enthusiast and a writer. His literary work is fr
 
 ## Nerd Section
 
-The specification defines line endings, Unicode formatting characters, literal backslashes and reserved characters, links to titles and paragraphs, local and remote image references, and the fixed-width geometry of tables and code blocks. It distinguishes counts of Unicode code points from counts of display columns. Its worked examples are in monospaced text blocks. Copy a block’s contents to get the characters and spacing shown, including backslashes and any inner block boundaries. For implementation or interoperability work, use the [complete specification](Pretty-Text-Format.txt).
+The specification defines line endings, Unicode formatting characters, literal backslashes and reserved characters, links to titles and paragraphs, local and remote image references, and the spacing of tables and fixed-width blocks. Table widths use display columns. Each block boundary occupies exactly 100 Unicode code points and begins with an ordinary space. A body-line count can distinguish a literal boundary in an example from the end of the enclosing block. The worked examples preserve their source characters when copied, including backslashes, inner boundaries, and the leading spaces on language openings. For implementation or interoperability work, use the [complete specification](Pretty-Text-Format.txt).
