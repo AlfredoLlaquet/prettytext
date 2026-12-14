@@ -1,46 +1,115 @@
-In this file, the agents must maintain the change history, record the decisions made, keep an up-to-date map of all repository files explaining their purpose, explain the directives to be followed, and document how new decisions translate into new or updated directives and files. This documentation file can grow as much as convenience requires.
+In this file, the agents must maintain the change history, record the decisions made, keep an up-to-date map of all repository files explaining their purpose, explain the directives to be followed, and document how new decisions translate into new or updated directives and files. This documentation file can grow as much as convenience requires. At the same time, information about old decisions, functionalities, or actions that are no longer applicable and whose interest has become only historic may be erased.
 
-# Pretty Text v2
+# Maintaining Pretty Text v2
 
-## Decisions and change history
+The [specification](Pretty-Text-Format.txt) defines an independent manuscript format. A writer can use a plain text editor. [Pretty Writer™](https://github.com/AlfredoLlaquet/prettywriterapp) is one program that interprets the formatting marks. Name the program whenever a direction or test result depends on its particular behavior.
 
-December 9, 2026. Alfredo Llaquet-Alsina published the independent Pretty Text v2 manuscript specification under Creative Commons Attribution 4.0 International. The specification defines what belongs in a manuscript and how to interpret it. Any editor can support the format. Identify Pretty Writer™ by name when describing how its Writing View works.
+## Contents
 
-December 9, 2026. A monospaced block preserves its source characters. A complete block inside another block is visible text, including both of its boundaries. Only the outer pair controls display and copying. The specification shows the fruit list and two inner examples as one block. It gives each group of worked examples its own text block. Maintain the specimen in both repositories and verify it through Writing View, copying, and export.
-
-December 11, 2026. Project 2 of Pretty Writer™ 0.7.0 moved the fixed-width block commands to Insert and the manuscript views to Format. The directions in Pretty-Text-Format.txt now follow those menus. The format, worked examples, and license remain unchanged. Publish the same text on development and main and bundle it with the editor.
-
-December 11, 2026. Project 3 of Pretty Writer™ 0.7.0 amended the fixed-width block opening. Every valid opening starts with an ordinary space, ends with a heavy stroke, and occupies 100 Unicode code points. A language name occupies the brackets starting in column three. Fill the remaining columns as the specification describes, including the one-column case for a 95-code-point name. A count on the preceding line fixes the body length when ordinary pairing would give the block a different extent. An impossible count is ordinary text.
-
-The specification explains reserved signs by Unicode name and provides 29 copyable examples. Literal tabs, no-break spaces, figure spaces, and complete boundaries occur in those examples. The two named links in the publication section are intentional. The README describes the amended opening and count. The application repository keeps independent expectations for all 323 visible paragraphs, their styles and links, and the exact contents of every example. Review the published reference in Writing View and in Help whenever a worked example changes. An installed development build checked every visible paragraph, both link destinations, and the exact clipboard contents of every example separately in Writing View and Help. The amended UTF-8 manuscript has SHA-256 `d4e287fad2bcf89d892847962cbafb3140994170f96a137a5f321cfd7b19d9cd`. [Independent examples and expected text](https://github.com/AlfredoLlaquet/prettywriterapp/blob/development/tests/regression/pretty-text-reference.json)
-
-## Maintaining the specification
-
-Use plain American English. Name the manuscript, address, character, or view each instruction concerns. Keep examples directly usable in a UTF-8 editor. Preserve the actual padding characters in table samples and the exact lengths of the divider and monospaced-block lines. Check examples against the format rules before publication. Keep the approved specification identical to the copy distributed for offline reading in AlfredoLlaquet/prettywriterapp at docs/Pretty-Text-Format.txt. Record decisions and the files affected here. Before starting GitHub Actions, commit and push all participating agents’ work and record unfinished work, outstanding tests, and the next step here. Add the run identifiers as soon as they are available. Use [skip ci] for a documentation-only checkpoint. Work on development. Promote publication changes to main at Alfredo’s direction.
+- [Repository file map](#repository-file-map)
+- [Working rules](#working-rules)
+  - [Where to make changes](#where-to-make-changes)
+  - [Software project priorities](#software-project-priorities)
+  - [How to write and review the documentation](#how-to-write-and-review-the-documentation)
+- [Verification](#verification)
+  - [Check the documentation](#check-the-documentation)
+  - [Check a change to the format](#check-a-change-to-the-format)
+  - [Compare the two copies](#compare-the-two-copies)
+- [Publication](#publication)
+  - [Before an unattended process](#before-an-unattended-process)
+  - [Publishing an approved revision](#publishing-an-approved-revision)
+- [Decisions and change history](#decisions-and-change-history)
 
 ## Repository file map
 
 | File | Purpose |
 | --- | --- |
-| [README.md](README.md) | Introduces the standard and explains how to open the specification and try the first example. |
-| [Pretty-Text-Format.txt](Pretty-Text-Format.txt) | Contains the complete specification and UTF-8 examples, including exact table padding and block boundaries. |
-| [LICENSE](LICENSE) | Contains Creative Commons Attribution 4.0 International. |
-| [AGENTS.md](AGENTS.md) | Directs maintainers to this guide. |
-| [BETTER_AGENTS.md](BETTER_AGENTS.md) | Records the working rules, decisions, history, and file map. |
+| [README.md](README.md) | Introduces the format, walks a writer through the Moon Ferry example, and explains how to interpret and test the notation. |
+| [Pretty-Text-Format.txt](Pretty-Text-Format.txt) | Defines the format. The specification is a UTF-8 manuscript with examples whose exact characters matter. |
+| [LICENSE](LICENSE) | Contains the Creative Commons Attribution 4.0 International license for the specification and examples. |
+| [AGENTS.md](AGENTS.md) | Directs every agent to read, follow, and update this guide. |
+| [BETTER_AGENTS.md](BETTER_AGENTS.md) | Records the decisions behind the format, the files they affect, and how to verify and publish changes. |
 
-## Software Project Working Rules
+## Working rules
 
-Only Alfredo and ChatGPT work on this repository. Read upstream source and published documentation as needed. Direct contributions, requests, issues, and pull requests only to Alfredo’s repositories. Check the owner and base repository before using GitHub. Write technical material in plain American English, explain each operation from the reader’s point of view, and name the program, file, and action explicitly.
+### Where to make changes
 
-Design the code for ChatGPT agents who will maintain it. Prioritize application performance, reliability, and robustness. Apply the following priorities in order.
+Only Alfredo Llaquet-Alsina and ChatGPT work on this project. Follow Alfredo’s current instructions. Use one agent unless Alfredo specifies otherwise. Keep changes in the working branch until they have been verified and Alfredo has authorized publication. Before writing to GitHub, verify the owner, repository, branch, and current commit. This repository is `AlfredoLlaquet/prettytext`.
 
-1. Treat the current code and documentation as a description of the implementation. Replace any part when a better approach serves the project and the priorities below. Update conflicting maintenance rules accordingly.
-2. Trace each change through the entire application, including configuration, input, layout, selection, undo, native storage, reopening, export, auxiliary operations, help and tests. A cell, word or paragraph must represent the same content wherever it is used.
-3. Collect decisions at the beginning of a process or in its configuration. Display noncritical errors and warnings as work proceeds and collect them for a final report.
-4. Recover from unexpected failures, bypass a failing item when possible, and complete the remaining work. Preserve partial results when doing so is safe for critical existing data. The output being generated is replaceable. Protect existing manuscripts and their companions.
-5. Use everyday language and make the result of each action visible at the point of use. Show progress during every automatic process, including short ones. Let writers pause, resume, and cancel processes. Collect and reuse data where it speeds subsequent work.
-6. Compare related features and their specifications. Design their controls and behavior together to give the writer a consistent, flexible experience that incorporates the best of those features.
+Keep fixes, proposals, issues, and pull requests in Alfredo’s repositories. Check the destination of every issue and the base repository of every pull request. Upstream projects are read-only. You may consult their documentation and fetch source code and tags. Neither agents nor automated workflows may send changes or requests upstream, contact upstream maintainers, or post issues, comments, discussions, or pull requests there.
 
-These priorities take precedence over architecture and style. Give each component a recognizable purpose, keep its dependencies discoverable, and minimize the context a ChatGPT agent needs to change it safely. Avoid unnecessary complexity, abstraction, fragmentation, and duplication. Use a single agent unless Alfredo directs otherwise.
+### Software project priorities
 
-Maintain extensive, detailed, organized, navigable documentation for human readers. Exercise both changed and existing behavior exhaustively. Use each feature through the same entry points a writer uses. Review the result against the request, repair substantive defects or omissions, and update the change history, decisions, directives, and affected file descriptions together.
+Design any supporting code so a ChatGPT agent can find and change it safely. Give performance, reliability, and robustness priority. Apply the following rules in order.
+
+1. **Use the best approach for the current goal.** Existing files describe previous decisions. Replace an approach when a better one serves Alfredo’s goals. Update any rules that would preserve the old behavior by mistake.
+2. **Follow each change through the whole project.** Check the specification, examples, README, and tests together. For a change that affects an editor, trace the consequences for settings, input, display, selection, copying, undo and redo, saving, reopening, export, help, and related commands. Record any work that belongs to a separately maintained application.
+3. **Collect decisions before processing.** Ask for necessary choices at the start or read them from settings. Show noncritical warnings and errors as they occur, continue the work, and summarize the problems at the end.
+4. **Protect existing work and finish what is possible.** Recover from failures or skip individual items when safe. Keep useful partial results unless doing so could damage critical data. Generated output can be recreated. Protect original manuscripts and their companion files.
+5. **Make actions and results visible.** Use everyday language. Show what each action did and report progress even during short automatic operations. Support pause, resume, and cancellation. Reuse earlier calculations where doing so saves time.
+6. **Keep related features consistent.** Compare their specifications and behavior. Use the same meaning for a paragraph, cell, or passage wherever it appears. Choose a flexible design that makes the writer’s work easier.
+
+Give each component a clear purpose and make its dependencies easy to find. Minimize how much an agent must learn before making a safe change. Avoid unnecessary complexity, duplication, and division into small parts. Maintain detailed, navigable documentation for people. Test both changed and existing behavior thoroughly through the same controls readers use. These principles support the six priorities above and never override them.
+
+### How to write and review the documentation
+
+Use plain American English everywhere, including examples, comments, messages, and commit descriptions. Name the person or program performing each action, the file involved, and the expected result. Explain technical terms when readers need them. Put warnings before steps that could destroy work.
+
+Keep the prescribed attribution directly below the README title. Follow the introduction with **Contents**, using a nested bulleted list of links that follows the headings in order. Start with what writers can do with a text editor. Link to the Pretty Writer™ repository by its root address. Application downloads and installation instructions belong there. Preserve the prescribed **About the Author** passage verbatim immediately before the final **Nerd Section**. Explain the format, design choices, tests, results, and limits there.
+
+After technical verification, read the whole document separately for clarity. Follow each procedure using only what the reader knows at that point. Check names, headings, tables, examples, and warnings. Resolve contradictions, explain any missing step, and read the revised passages again before publication. When several agents contribute, the coordinator reviews the assembled document.
+
+## Verification
+
+### Check the documentation
+
+- Render each edited document using GitHub Flavored Markdown. Check that each Contents link reaches the intended heading at the correct depth. For a link such as `README.md#share-a-manuscript`, check both the filename and the heading in the destination document.
+- Compare the five lines in the README with the first example in the specification. Verify that the formatted quotation preserves the exact wording and punctuation, that “one” is bold, that “piano” is italic, and that the link names the second-level title.
+- Review every change against the previous revision. In a terminal at the root of this repository, run `git diff --check` to catch whitespace errors. Compare the file map with the list of tracked files from `git ls-files`. Keep the prescribed opening paragraph of this guide and the instruction in `AGENTS.md` verbatim.
+- Record each decision here with the affected paths. Update the rules and file map when the change alters how maintainers work. For a documentation-only revision, check that the specification and license have stayed intact.
+
+### Check a change to the format
+
+Preserve literal tabs, backslashes, empty lines, no-break spaces, figure spaces, and leading and trailing spaces. Measure each block boundary in Unicode code points and each table in display columns. Check the three dividers separately. A complete block within an example must remain visible and copyable, including its two boundaries. Test examples with an explicit body line count as well as those where the reader pairs the boundaries without a count.
+
+For changes to the specification, coordinate with the maintainer of Pretty Writer™. The editor’s repository keeps the expected paragraphs, styles, links, and example text in `tests/regression/pretty-text-reference.json`. Compare the expected results with the approved rules independently of the editor’s output. In Writing View and in **Help → Pretty Text Format Specification**, check every displayed paragraph, follow both publication links, and copy every example separately. Compare the clipboard contents character for character. Check saving, reopening, and export for affected examples. Record which checks ran and which still need an application build.
+
+### Compare the two copies
+
+Keep [Pretty-Text-Format.txt](Pretty-Text-Format.txt) identical to the copy at `docs/Pretty-Text-Format.txt` in the Pretty Writer™ repository. When both checkouts are in the same parent folder, run the following command in a terminal from the root of `prettytext`.
+
+```sh
+cmp Pretty-Text-Format.txt ../prettywriterapp/docs/Pretty-Text-Format.txt
+```
+
+With identical files, `cmp` prints nothing and exits successfully. If the files differ, identify the first changed character or line ending and check the approved revision before replacing either copy. A match proves that the two files contain the same bytes. It says nothing about how an editor displays them.
+
+## Publication
+
+### Before an unattended process
+
+Evaluate whether a workflow is needed. Changes confined to this repository’s documentation require no build or GitHub Actions run. Before starting GitHub Actions or another unattended process, the coordinator must preserve every participant’s work.
+
+1. Record the current revision, completed checks, unfinished work, unresolved problems, pending tests, and next step in this guide. Keep the record short enough to use after an interruption.
+2. Commit and push all current work, including the recovery notes, before launching the process. Keep a documentation checkpoint from triggering a build. Use `[skip ci]` for that checkpoint where applicable.
+3. As soon as GitHub assigns a run identifier, record the identifier and link here. For another unattended process, record how to find its results. Keep enough information to resume without repeating an investigation.
+
+### Publishing an approved revision
+
+This repository publishes the specification itself. A change to the README or this guide requires no application release. Keep public links independent of working branches. If a future revision includes separate files for distribution, prepare them from the verified revision, check their contents and SHA-256 checksums, and publish an immutable release where applicable. Verify the published downloads and update the links before promotion.
+
+When Alfredo authorizes promotion, confirm that the published commit is an ancestor of the verified working revision. Fast-forward `main` to that revision without forcing the update. Verify that both branches identify the intended commit. If another commit has appeared, inspect it and preserve the intervening work.
+
+## Decisions and change history
+
+**December 14, 2026.** The [README](README.md) now uses the five-line manuscript from the specification so readers can compare the saved text, formatted quotation, and link destination directly. Both guides link to the Pretty Writer™ repository without selecting a branch. This guide restores the required opening paragraph and covers independent review, verification, and recovery after an interruption.
+
+Local checks confirmed that the two copies of the specification matched byte for byte and that the specification and license were unchanged. The rendered documents passed checks for the Contents hierarchy, local links, and exact text of the ferry example. These checks did not run the editor.
+
+**December 11, 2026.** Pretty Writer™ 0.7.0 moved the fixed-width block commands to Insert and the manuscript views to Format. The directions in [Pretty-Text-Format.txt](Pretty-Text-Format.txt) changed with those menus. The menu changes left the format, examples, and license intact.
+
+A subsequent amendment required every block opening to begin with an ordinary space and end with a heavy stroke in position 100. A language label starts with a bracket in column three. If the name occupies 95 code points, only the last stroke fits after the closing bracket. A count on the preceding line fixes the body length when ordinary pairing would change it. An impossible count remains ordinary text.
+
+The amended reference identifies reserved signs by Unicode name. An installed build of Pretty Writer™ was used to check 323 displayed paragraphs, their styles, the two publication links, and the exact text copied from each of the 29 examples in both Writing View and Help. The SHA-256 checksum of that reference is `d4e287fad2bcf89d892847962cbafb3140994170f96a137a5f321cfd7b19d9cd`.
+
+**December 9, 2026.** Alfredo Llaquet-Alsina published the independent Pretty Text v2 specification and its examples under Creative Commons Attribution 4.0 International. The specification established that a fixed-width block preserves its source characters. The fruit list and two complete inner examples form one outer block. Only the outer boundaries control what readers see and copy.
