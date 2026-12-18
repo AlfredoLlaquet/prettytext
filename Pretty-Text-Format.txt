@@ -53,13 +53,7 @@ The words one ◂two▸ three have two ordinary separating spaces.
 
 Match each pair within one physical prose line or one paragraph of a table cell. The same rule applies to words in a title. The text can wrap on screen. Where space permits, keep each opening mark beside its first character and each closing mark beside its last. Pretty Writer™ displays explicit bold in a title with a heavier weight, or an underline if the title font has no heavier weight.
 
-An inline-footnote is a note within the text. Enclose the note in two copies of LEFT CURLY BRACKET (U+007B) and two copies of RIGHT CURLY BRACKET (U+007D).
-
- ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
-{{the collector’s note}}
- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
-
-In formatted prose, both pairs of braces and the words between them remain visible. Quotation marks and guillemets can appear as ordinary punctuation.
+Quotation marks and guillemets can appear as ordinary punctuation.
 
 ─ Literal reserved symbols ─
 
@@ -339,12 +333,11 @@ Pretty Text v1               Pretty Text v2
 «red»                        ◂red▸
 ‹blue›                       ◃blue▹
 «‹night›»                    ◂◃night▹▸
-‹{the pilot’s note}›         ‹{the pilot’s note}›
 A━B                          A\━B
 ⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺⸺    ────────────────────────────────────────────────────────────────────────────────────────────────────
  ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
 
-Keep nested emphasis and leave an unmatched guillemet visible. Preserve the punctuation and wording of an inline-footnote. V2 also recognizes notes in double braces. When emphasis changes inside a brace-delimited note, the importer preserves the wording and any emphasis common to the entire note. It reports partial emphasis that it cannot carry over. Protect literal v2 symbols in converted prose with a backslash.
+Keep nested emphasis and leave an unmatched guillemet visible. Protect literal v2 symbols in converted prose with a backslash.
 
 A v1 divider is a physical line containing 25 copies of TWO-EM DASH (U+2E3A). Convert that line to a fine v2 divider of 100 light horizontal strokes. Read v1 tables using their original row boundaries, widths, and padding. Preserve each cell’s paragraphs, convert its emphasis, and wrap the result according to the v2 cell rules. The importer keeps a table as literal text if it cannot determine the boundaries.
 

@@ -60,7 +60,7 @@ If the manuscript refers to a picture or another document on your computer, incl
 
 Open [Pretty-Text-Format.txt](Pretty-Text-Format.txt) on GitHub. To keep a copy, choose **Download raw file** and open the downloaded `Pretty-Text-Format.txt` in your text editor. In Pretty Writer™, **Help → Pretty Text Format Specification** opens the copy supplied with the editor.
 
-The specification is itself a Pretty Text manuscript. Its 27 worked examples include the five lines above. In a plain text editor, each example begins with a long row of spaced `━` marks and ends with a row of spaced `═` marks. Copy everything between those two lines. Some examples contain another pair of rows. Copy those inner rows too, including the space at the start of each one.
+The specification is itself a Pretty Text manuscript. Its 26 worked examples include the five lines above. In a plain text editor, each example begins with a long row of spaced `━` marks and ends with a row of spaced `═` marks. Copy everything between those two lines. Some examples contain another pair of rows. Copy those inner rows too, including the space at the start of each one.
 
 ## Attribution and license
 
@@ -84,7 +84,7 @@ Write new manuscripts in UTF-8 with a line feed at each line break. When reading
 
 A title starts in the first column of its own line. A main title has a heavy stroke (`━`) at each end. The five levels below it start with one to five light strokes (`─`). Put one ordinary space between strokes and between a stroke and the wording. Only the first of those five levels also ends with a light stroke. That is why the receipt in the ferry example starts with two strokes and ends with a word.
 
-Solid triangles mark **bold** and hollow triangles mark *italics*. Nest the pairs for `◂◃both styles▹▸`. A pair stays within one prose line or one paragraph of a table cell. The double braces around an inline-footnote such as `{{the collector’s note}}` stay visible.
+Solid triangles mark **bold** and hollow triangles mark *italics*. Nest the pairs for `◂◃both styles▹▸`. A pair stays within one prose line or one paragraph of a table cell.
 
 To display a reserved symbol in prose, put a backslash immediately before it. For example, `A\━B` displays as A━B. This rule covers the three horizontal strokes, the four triangles, the two half circles for links, and the two circles for pictures. Other backslashes represent themselves.
 

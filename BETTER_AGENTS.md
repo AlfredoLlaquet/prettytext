@@ -102,7 +102,7 @@ When Alfredo authorizes promotion, confirm that the published commit is an ances
 
 ## Decisions and change history
 
-**December 18, 2026.** [Pretty Text v2](Pretty-Text-Format.txt) and the [README](README.md) describe how the opening and closing lines of a fixed-width block pair up. The SHA-256 checksums of all 27 examples match the checksums in the Pretty Writer™ reference data. For the next Pretty Writer™ update, synchronize the bundled specification and the reference data, then run the checks above in Writing View and Help. Those checks require an updated build.
+**December 18, 2026.** [Pretty Text v2](Pretty-Text-Format.txt) and the [README](README.md) describe how to mark titles, bold text, and italics and how to pair the opening and closing lines of fixed-width blocks. Of the 26 worked examples, the first 25 match the checksums in the Pretty Writer™ reference data. We checked each row of the final example against the rules for converting v1 manuscripts to v2. For the next Pretty Writer™ update, synchronize the bundled specification and the reference data, then run the checks above in Writing View and Help. Those checks require an updated build.
 
 **December 14, 2026.** The [README](README.md) now uses the five-line manuscript from the specification so readers can compare the saved text, formatted quotation, and link destination directly. Both guides link to the Pretty Writer™ repository without selecting a branch. This guide restores the required opening paragraph and covers independent review, verification, and recovery after an interruption.
 
