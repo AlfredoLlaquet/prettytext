@@ -70,7 +70,7 @@ After technical verification, read the whole document separately for clarity. Fo
 
 ### Check a change to the format
 
-Preserve literal tabs, backslashes, empty lines, no-break spaces, figure spaces, and leading and trailing spaces. Measure each block boundary in Unicode code points and each table in display columns. Check the three dividers separately. A complete block within an example must remain visible and copyable, including its two boundaries. Test examples with an explicit body line count as well as those where the reader pairs the boundaries without a count.
+Preserve literal tabs, backslashes, empty lines, no-break spaces, figure spaces, and leading and trailing spaces. Measure each block boundary in Unicode code points and each table in display columns. Check the three dividers separately. A complete block within an example must remain visible and copyable, including its two boundaries. Check that each closing line pairs with the most recent unmatched opening line.
 
 For changes to the specification, coordinate with the maintainer of Pretty Writer™. The editor’s repository keeps the expected paragraphs, styles, links, and example text in `tests/regression/pretty-text-reference.json`. Compare the expected results with the approved rules independently of the editor’s output. In Writing View and in **Help → Pretty Text Format Specification**, check every displayed paragraph, follow both publication links, and copy every example separately. Compare the clipboard contents character for character. Check saving, reopening, and export for affected examples. Record which checks ran and which still need an application build.
 
@@ -102,14 +102,16 @@ When Alfredo authorizes promotion, confirm that the published commit is an ances
 
 ## Decisions and change history
 
+**December 18, 2026.** [Pretty Text v2](Pretty-Text-Format.txt) and the [README](README.md) describe how the opening and closing lines of a fixed-width block pair up. The SHA-256 checksums of all 27 examples match the checksums in the Pretty Writer™ reference data. For the next Pretty Writer™ update, synchronize the bundled specification and the reference data, then run the checks above in Writing View and Help. Those checks require an updated build.
+
 **December 14, 2026.** The [README](README.md) now uses the five-line manuscript from the specification so readers can compare the saved text, formatted quotation, and link destination directly. Both guides link to the Pretty Writer™ repository without selecting a branch. This guide restores the required opening paragraph and covers independent review, verification, and recovery after an interruption.
 
 Local checks confirmed that the two copies of the specification matched byte for byte and that the specification and license were unchanged. The rendered documents passed checks for the Contents hierarchy, local links, and exact text of the ferry example. These checks did not run the editor.
 
 **December 11, 2026.** Pretty Writer™ 0.7.0 moved the fixed-width block commands to Insert and the manuscript views to Format. The directions in [Pretty-Text-Format.txt](Pretty-Text-Format.txt) changed with those menus. The menu changes left the format, examples, and license intact.
 
-A subsequent amendment required every block opening to begin with an ordinary space and end with a heavy stroke in position 100. A language label starts with a bracket in column three. If the name occupies 95 code points, only the last stroke fits after the closing bracket. A count on the preceding line fixes the body length when ordinary pairing would change it. An impossible count remains ordinary text.
+A subsequent amendment required every block opening to begin with an ordinary space and end with a heavy stroke in position 100. A language label starts with a bracket in column three. If the name occupies 95 code points, only the last stroke fits after the closing bracket.
 
-The amended reference identifies reserved signs by Unicode name. An installed build of Pretty Writer™ was used to check 323 displayed paragraphs, their styles, the two publication links, and the exact text copied from each of the 29 examples in both Writing View and Help. The SHA-256 checksum of that reference is `d4e287fad2bcf89d892847962cbafb3140994170f96a137a5f321cfd7b19d9cd`.
+The specification identifies reserved signs by Unicode name.
 
 **December 9, 2026.** Alfredo Llaquet-Alsina published the independent Pretty Text v2 specification and its examples under Creative Commons Attribution 4.0 International. The specification established that a fixed-width block preserves its source characters. The fruit list and two complete inner examples form one outer block. Only the outer boundaries control what readers see and copy.

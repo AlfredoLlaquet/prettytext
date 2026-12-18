@@ -138,7 +138,7 @@ An opening with a missing leading space, a different length, or the wrong paddin
 
 Inside a block, display, copy, and save every character as written. Preserve backslashes, brackets, spaces, tabs, and empty lines. A title keeps its strokes, a link keeps its address, and a table keeps its borders. If the writer pastes text, use the plain characters on the clipboard when available. If only a formatted version is available, use its displayed characters.
 
-Ordinarily, match each closing line to the most recent valid opening that still needs a close. A matched outer pair owns every line between its boundaries. A complete block inside that pair is a literal example, including its opening, label, and closing line. The outer language still controls highlighting. An unmatched opening or closing on its own is ordinary text.
+Pair each closing line with the most recent unmatched opening line. If one block contains another, display and copy the inner block exactly as written, including its opening line, language label, and closing line. The outer block’s language determines the highlighting. Treat an unmatched opening or closing line as ordinary text.
 
 The next example is one outer Text block. Copy its body to get the fruit list, the complete C++ example, and a second complete example with a backslash before every double stroke. The empty lines and both inner pairs of boundaries belong to the copy.
 
@@ -158,34 +158,11 @@ int count = 12;
 
  ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
 
-Sometimes the body itself contains a single unpaired opening or closing. Ordinary matching could then choose a boundary from the example as the boundary of the outer block. To preserve the intended block, write a body-line count on a separate physical line immediately before its opening. The count stays outside the body. Use the count when ordinary matching would otherwise change which lines belong to the block.
-
-Start the count line with @block-lines= and put the number of physical body lines immediately after the equals sign. Use one or more decimal digits from 0 through 9. The whole count line contains no other characters. Zero means there are no physical lines between the opening and the close. One empty line between them counts as one.
-
-These four lines store a plain Text block whose only body line is a C++ opening. Copy all four into a new UTF-8 manuscript to preserve that meaning.
-
-@block-lines=4
- ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
-@block-lines=1
- ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
- ━[C++]  ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
-
-A reader accepts a count only if the next physical line is a valid opening and an exact closing line follows the stated number of body lines. Every line in between is literal, including any complete inner blocks or lines that look like counts. Resume reading after the closing line. An invalid count or one that cannot reach its stated closing line is ordinary text. A later opening can still form a block by the usual matching rule.
-
-When you open the four-line copy in Writing View, it displays as the single line below. Copy Block Contents in Pretty Writer™ copies the C++ opening itself. The line that supplies the count and the outer boundaries are omitted from the copy.
-
-@block-lines=1
- ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
- ━[C++]  ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═
-
-An editor that changes a counted block must keep its body and count together through typing, pasting, deleting, changing language, saving, Undo, and Redo. Enter adds one physical line break at the caret. It preserves all spaces and tabs on either side. Enter after a line beginning with a number leaves the new line empty. The block’s content includes that line.
+Inside a fixed-width block, pressing Enter inserts one line break at the caret and preserves all spaces and tabs on both sides. If you press Enter at the end of a line that starts with a number, the new line stays empty and belongs to the block.
 
 In Pretty Writer™ Writing View, select the lines to enclose and choose Insert → Fixed-Width Block → Create Fixed-Width Block… to enclose them. With no selection, the command uses the line at the caret. The block receives each line’s source characters, including a title’s strokes. A thin rule marks the leading edge of the block, including blank lines and any lines that wrap on screen. The status bar identifies the block and its language.
 
-In the same submenu, Change Block Language… chooses the highlighting. Copy Block Contents copies the body. Convert Block to Regular Text keeps the visible words and symbols as ordinary prose. Delete Block removes the whole block. Format → Pretty Text shows the complete source, including any count and the outer boundaries.
+In the same submenu, Change Block Language… chooses the highlighting. Copy Block Contents copies the body. Convert Block to Regular Text keeps the visible words and symbols as ordinary prose. Delete Block removes the whole block. Format → Pretty Text shows the complete source, including the opening and closing lines.
 
 ─ Hyperlinks and manuscript addresses ─
 

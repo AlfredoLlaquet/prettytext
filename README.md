@@ -60,7 +60,7 @@ If the manuscript refers to a picture or another document on your computer, incl
 
 Open [Pretty-Text-Format.txt](Pretty-Text-Format.txt) on GitHub. To keep a copy, choose **Download raw file** and open the downloaded `Pretty-Text-Format.txt` in your text editor. In Pretty Writer™, **Help → Pretty Text Format Specification** opens the copy supplied with the editor.
 
-The specification is itself a Pretty Text manuscript. Its 29 worked examples include the five lines above. In a plain text editor, each example begins with a long row of spaced `━` marks and ends with a row of spaced `═` marks. Copy everything between those two lines. Some examples contain another pair of rows. Copy those inner rows too, including the space at the start of each one.
+The specification is itself a Pretty Text manuscript. Its 27 worked examples include the five lines above. In a plain text editor, each example begins with a long row of spaced `━` marks and ends with a row of spaced `═` marks. Copy everything between those two lines. Some examples contain another pair of rows. Copy those inner rows too, including the space at the start of each one.
 
 ## Attribution and license
 
@@ -114,12 +114,10 @@ A plain opening repeats a space and a heavy stroke (`━`) 50 times. A closing r
 
 An example may itself contain a complete block. Pair each closing line with the most recent unmatched opening. Display and copy everything between the outer boundaries literally, including the inner boundaries. That rule lets the specification demonstrate a block without losing the very marks it explains.
 
-A lone opening or closing line inside an example could change the pairing. In that case, a line such as `@block-lines=1` immediately before the opening tells the reader to take exactly one line as the body. Accept the count only when a valid opening follows and the closing line falls exactly where the count predicts. Otherwise the count line is ordinary text.
-
 ### Test a program that reads Pretty Text
 
 Start with the ferry manuscript. Check the three title levels, both kinds of emphasis, and the link destination. Then open the specification and find the fruit list followed by two blocks inside the same example. Copy the entire example from the formatted view and paste it into a plain text editor. Both inner pairs of boundaries, every backslash, and all four blank lines should survive, including the blank line at the end.
 
 To check table handling, copy the grid under “Two paragraphs in one cell” into a new manuscript. When the program displays that manuscript, “next” should begin a new paragraph in the same cell as “first.” In the specification itself, the grid is inside a fixed-width block, so its borders and spaces must remain literal.
 
-An earlier [check in Pretty Writer™](BETTER_AGENTS.md#decisions-and-change-history) covered 323 displayed paragraphs, both links in the publication section, and the exact text copied from all 29 examples in Writing View and Help. Those checks describe one implementation. The [specification](Pretty-Text-Format.txt) defines what every reader should do.
+The [specification](Pretty-Text-Format.txt) defines the expected results. See the [verification guide](BETTER_AGENTS.md#verification) for the checks used in this repository.
